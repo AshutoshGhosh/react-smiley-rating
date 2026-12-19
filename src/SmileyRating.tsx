@@ -2,6 +2,12 @@ import * as React from "react";
 import { FACES } from "./faces";
 import { SmileyFace } from "./SmileyFace";
 
+/** Narrows any input down to a valid face level (1-5 integer), or null. */
+function toValidLevel(v: number | null | undefined): number | null {
+  if (v == null || !Number.isInteger(v) || v < 1 || v > 5) return null;
+  return v;
+}
+
 export interface SmileyRatingProps {
   /** Controlled value: 1-5, or null for no selection. */
   value?: number | null;
@@ -53,11 +59,16 @@ export function SmileyRating({
   style,
 }: SmileyRatingProps) {
   const isControlled = value !== undefined;
-  const [internalValue, setInternalValue] = React.useState<number | null>(defaultValue);
+  const [internalValue, setInternalValue] = React.useState<number | null>(
+    toValidLevel(defaultValue)
+  );
   const [hovered, setHovered] = React.useState<number | null>(null);
   const groupRef = React.useRef<HTMLDivElement>(null);
 
-  const current = isControlled ? value ?? null : internalValue;
+  // Any out-of-range or non-integer value (e.g. 0, 6, NaN, 2.5) is treated as
+  // "nothing selected" rather than silently matching no face and leaving the
+  // whole group unreachable by keyboard.
+  const current = toValidLevel(isControlled ? value ?? null : internalValue);
   const locked = disabled || readOnly;
   const gapPx = gap ?? Math.round(size / 4);
 
@@ -96,6 +107,8 @@ export function SmileyRating({
   const activeLevel = hovered ?? current;
   const activeLabel =
     activeLevel != null ? labels?.[activeLevel - 1] ?? FACES[activeLevel - 1].label : null;
+  // One face must always be reachable by Tab, even with nothing selected yet.
+  const tabbableLevel = current ?? 1;
 
   return (
     <div
@@ -127,9 +140,7 @@ export function SmileyRating({
               aria-checked={isSelected}
               aria-label={labels?.[face.level - 1] ?? face.label}
               disabled={disabled}
-              tabIndex={
-                current === face.level || (current == null && face.level === 1) ? 0 : -1
-              }
+              tabIndex={tabbableLevel === face.level ? 0 : -1}
               onMouseEnter={() => !locked && setHovered(face.level)}
               onFocus={() => !locked && setHovered(face.level)}
               onBlur={() => setHovered(null)}
@@ -138,8 +149,10 @@ export function SmileyRating({
               style={{
                 background: "none",
                 border: "none",
-                padding: 2,
-                lineHeight: 0,
+                padding: 4,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
                 borderRadius: "50%",
                 cursor: locked ? "default" : "pointer",
                 outlineOffset: 2,

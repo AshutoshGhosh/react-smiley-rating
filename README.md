@@ -1,8 +1,9 @@
 # react-smiley-rating
 
 A lightweight, accessible **5-smiley-face rating component** for React — like a
-star rating, but with faces that go from 😠 to 😄. Every face starts grey; the
-one the user picks (or hovers) lights up in its own color.
+star rating, but with real emoji faces 😠🙁😐🙂😄. Every face starts
+desaturated (grey); the one the user picks (or hovers) renders in its native,
+full color.
 
 [![npm version](https://img.shields.io/npm/v/react-smiley-rating)](https://www.npmjs.com/package/react-smiley-rating)
 
@@ -38,16 +39,25 @@ Read-only, for showing a rating someone already gave:
 <SmileyRating value={4} readOnly />
 ```
 
+## How the grey → color effect works
+
+The faces are real Unicode emoji (😠 🙁 😐 🙂 😄), so every platform renders
+its own native emoji art — Apple, Google, Microsoft, etc. A color emoji glyph
+can't be recolored with CSS `color`, so the "grey until picked" look is done
+with a CSS `grayscale` filter on the inactive faces, removed on hover/selection.
+That means the exact artwork is whatever the visitor's OS/browser ships; the
+grey ⇄ color behavior is consistent everywhere.
+
 ## Props
 
 | Prop         | Type                                   | Default        | Description                                               |
-| ------------ | -------------------------------------- | -------------- | ----------------------------------------------------------- |
+| ------------ | --------------------------------------- | -------------- | ----------------------------------------------------------- |
 | `value`      | `number \| null`                       | —              | Controlled value, 1–5.                                      |
 | `defaultValue` | `number \| null`                     | `null`         | Initial value when uncontrolled.                             |
 | `onChange`   | `(value: number) => void`              | —              | Called when the user picks a face.                           |
 | `disabled`   | `boolean`                              | `false`        | Disables interaction, dims the control.                      |
 | `readOnly`   | `boolean`                              | `false`        | Shows the value but blocks changing it.                      |
-| `size`       | `number`                               | `40`           | Face diameter in pixels.                                     |
+| `size`       | `number`                               | `40`           | Emoji font size in pixels.                                    |
 | `gap`        | `number`                               | `size / 4`     | Space between faces.                                         |
 | `labels`     | `[string, string, string, string, string]` | CSAT wording | Custom labels, sad → happy, used for the a11y label and `showLabel`. |
 | `showLabel`  | `boolean`                              | `false`        | Shows the hovered/selected face's label under the row.        |
@@ -58,7 +68,19 @@ Read-only, for showing a rating someone already gave:
 
 Renders as a `role="radiogroup"` of `role="radio"` buttons, one `aria-label`
 per face, roving `tabIndex`, and arrow-key navigation — usable with a
-keyboard or a screen reader like a native radio group.
+keyboard or a screen reader like a native radio group. Out-of-range or
+non-integer `value`s (e.g. `0`, `6`, `2.5`) are treated as "nothing selected"
+rather than leaving the group impossible to reach by keyboard.
+
+## Development
+
+```bash
+npm install
+npm run dev        # Vite demo at the printed localhost URL
+npm run typecheck
+npm run test        # Vitest + Testing Library
+npm run build        # tsup → dist/ (CJS + ESM + .d.ts)
+```
 
 ## License
 

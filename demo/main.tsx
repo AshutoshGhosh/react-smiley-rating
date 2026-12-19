@@ -29,6 +29,15 @@ function Demo() {
         <h2>Disabled</h2>
         <SmileyRating value={2} disabled size={32} />
       </section>
+
+      <section>
+        <h2>All 5 colors, side by side (each shown read-only at its own value)</h2>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+          {[1, 2, 3, 4, 5].map((v) => (
+            <SmileyRating key={v} value={v} readOnly size={56} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
