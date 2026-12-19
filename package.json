@@ -1,0 +1,59 @@
+{
+  "name": "react-smiley-rating",
+  "version": "0.1.0",
+  "description": "A lightweight, accessible smiley-face rating component for React — sad to happy, grey until picked.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite demo",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "react",
+    "rating",
+    "smiley",
+    "emoji",
+    "feedback",
+    "csat",
+    "nps",
+    "component"
+  ],
+  "author": "Ashutosh Ghosh",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^8.2.4",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AshutoshGhosh/react-smiley-rating.git"
+  },
+  "homepage": "https://github.com/AshutoshGhosh/react-smiley-rating#readme",
+  "bugs": {
+    "url": "https://github.com/AshutoshGhosh/react-smiley-rating/issues"
+  }
+}
